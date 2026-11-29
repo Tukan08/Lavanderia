@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FodaAnalysis } from './FodaAnalysis';
 
 export interface KpiItem {
   id: string;
@@ -24,6 +25,8 @@ export const TrafficLightProgress: React.FC<TrafficLightProgressProps> = ({
   liveDeliveredCount = 0,
   liveTotalRevenue = 0,
 }) => {
+  const [activeSection, setActiveSection] = useState<'KPIs' | 'FODA'>('KPIs');
+
   const defaultKpis: KpiItem[] = [
     {
       id: 'kpi-zonas',
@@ -122,18 +125,39 @@ export const TrafficLightProgress: React.FC<TrafficLightProgressProps> = ({
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-space-md animate-fade-in">
-      {/* Top Header Badge (KPIs) */}
-      <div className="flex items-center justify-center py-1">
-        <div className="px-8 py-2 rounded-full font-extrabold text-sm tracking-wider bg-pink-200 text-pink-900 border-2 border-pink-300 shadow-md ring-4 ring-pink-300/40">
+    <div className={`w-full ${activeSection === 'FODA' ? 'max-w-4xl' : 'max-w-2xl'} mx-auto space-y-space-md animate-fade-in`}>
+      {/* Top Header Tabs: KPIs & FODA */}
+      <div className="flex items-center justify-center gap-3 py-1">
+        <button
+          onClick={() => setActiveSection('KPIs')}
+          className={`px-8 py-2 rounded-full font-extrabold text-sm tracking-wider transition-all border-2 ${
+            activeSection === 'KPIs'
+              ? 'bg-pink-200 text-pink-900 border-pink-300 shadow-md ring-4 ring-pink-300/40 scale-105'
+              : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-container border-transparent opacity-80'
+          }`}
+        >
           KPIs
-        </div>
+        </button>
+
+        <button
+          onClick={() => setActiveSection('FODA')}
+          className={`px-8 py-2 rounded-full font-extrabold text-sm tracking-wider transition-all border-2 ${
+            activeSection === 'FODA'
+              ? 'bg-emerald-200 text-emerald-950 border-emerald-300 shadow-md ring-4 ring-emerald-300/40 scale-105'
+              : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-container border-transparent opacity-80'
+          }`}
+        >
+          FODA
+        </button>
       </div>
 
-      {/* Main Traffic Light KPI Card */}
-      <div className="bg-surface-container-lowest rounded-3xl border-2 border-stone-800 shadow-xl overflow-hidden transition-all">
-        {/* Card Header & Selector */}
-        <div className="p-space-md sm:p-space-lg space-y-space-md">
+      {activeSection === 'FODA' ? (
+        <FodaAnalysis />
+      ) : (
+        /* Main Traffic Light KPI Card */
+        <div className="bg-surface-container-lowest rounded-3xl border-2 border-stone-800 shadow-xl overflow-hidden transition-all">
+          {/* Card Header & Selector */}
+          <div className="p-space-md sm:p-space-lg space-y-space-md">
             {/* KPI Selector buttons */}
             <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-surface-container">
               <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
@@ -347,6 +371,7 @@ export const TrafficLightProgress: React.FC<TrafficLightProgressProps> = ({
             </div>
           </div>
         </div>
+      )}
     </div>
   );
 };
