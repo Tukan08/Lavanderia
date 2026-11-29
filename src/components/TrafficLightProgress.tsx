@@ -24,8 +24,6 @@ export const TrafficLightProgress: React.FC<TrafficLightProgressProps> = ({
   liveDeliveredCount = 0,
   liveTotalRevenue = 0,
 }) => {
-  const [activeTab, setActiveTab] = useState<'KPIs' | 'AMFE' | 'Mapa'>('KPIs');
-
   const defaultKpis: KpiItem[] = [
     {
       id: 'kpi-zonas',
@@ -125,48 +123,17 @@ export const TrafficLightProgress: React.FC<TrafficLightProgressProps> = ({
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-space-md animate-fade-in">
-      {/* Top Navigation Pill Tabs (Popsicle style as in screenshots) */}
-      <div className="flex items-center justify-center gap-3 py-2">
-        {(['Mapa', 'AMFE', 'KPIs'] as const).map((tab) => {
-          const isActive = activeTab === tab;
-          let pillColor = 'bg-sky-200 text-sky-900 border-sky-300';
-          if (tab === 'AMFE') pillColor = 'bg-lime-200 text-lime-900 border-lime-300';
-          if (tab === 'KPIs') pillColor = 'bg-pink-200 text-pink-900 border-pink-300';
-
-          return (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`relative px-6 py-2 rounded-full font-bold text-sm tracking-wide transition-all shadow-sm border-2 ${
-                isActive
-                  ? `${pillColor} scale-105 shadow-md ring-4 ring-pink-300/40 font-extrabold`
-                  : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-container border-transparent opacity-80'
-              }`}
-            >
-              {/* popsicle stick simulation */}
-              <span className="inline-block">{tab}</span>
-            </button>
-          );
-        })}
+      {/* Top Header Badge (KPIs) */}
+      <div className="flex items-center justify-center py-1">
+        <div className="px-8 py-2 rounded-full font-extrabold text-sm tracking-wider bg-pink-200 text-pink-900 border-2 border-pink-300 shadow-md ring-4 ring-pink-300/40">
+          KPIs
+        </div>
       </div>
 
-      {activeTab !== 'KPIs' ? (
-        <div className="bg-surface-container-lowest rounded-3xl p-space-xl border border-surface-container-high text-center shadow-sm">
-          <span className="material-symbols-outlined text-4xl text-primary mb-2">info</span>
-          <h3 className="font-title-md font-bold text-on-surface">Módulo {activeTab}</h3>
-          <p className="font-body-sm text-on-surface-variant mt-1">
-            Esta sección complementaria está disponible para configuración. Puedes volver a la pestaña{' '}
-            <strong className="text-primary cursor-pointer underline" onClick={() => setActiveTab('KPIs')}>
-              KPIs
-            </strong>{' '}
-            para visualizar el semáforo interactivo.
-          </p>
-        </div>
-      ) : (
-        /* Main Traffic Light KPI Card */
-        <div className="bg-surface-container-lowest rounded-3xl border-2 border-stone-800 shadow-xl overflow-hidden transition-all">
-          {/* Card Header & Selector */}
-          <div className="p-space-md sm:p-space-lg space-y-space-md">
+      {/* Main Traffic Light KPI Card */}
+      <div className="bg-surface-container-lowest rounded-3xl border-2 border-stone-800 shadow-xl overflow-hidden transition-all">
+        {/* Card Header & Selector */}
+        <div className="p-space-md sm:p-space-lg space-y-space-md">
             {/* KPI Selector buttons */}
             <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-surface-container">
               <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
@@ -380,7 +347,6 @@ export const TrafficLightProgress: React.FC<TrafficLightProgressProps> = ({
             </div>
           </div>
         </div>
-      )}
     </div>
   );
 };

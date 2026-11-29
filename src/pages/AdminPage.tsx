@@ -17,7 +17,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [loginError, setLoginError] = useState('');
 
   const [orders, setOrders] = useState<Order[]>([]);
-  const [activeTab, setActiveTab] = useState<'pedidos' | 'semaforo'>('semaforo');
+  const [activeTab, setActiveTab] = useState<'pedidos' | 'semaforo'>('pedidos');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [activeEditingNoteFolio, setActiveEditingNoteFolio] = useState<string | null>(null);
@@ -233,18 +233,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
         {/* Admin Navigation Tabs */}
         <div className="flex items-center gap-2 border-b border-surface-container-high pb-3">
           <button
-            onClick={() => setActiveTab('semaforo')}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-label-lg text-sm font-bold transition-all shadow-sm ${
-              activeTab === 'semaforo'
-                ? 'bg-primary text-on-primary shadow-md scale-[1.02]'
-                : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low border border-surface-container-high'
-            }`}
-          >
-            <span className="material-symbols-outlined text-xl">traffic</span>
-            <span>Semáforo de Progreso & Metas</span>
-          </button>
-
-          <button
             onClick={() => setActiveTab('pedidos')}
             className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-label-lg text-sm font-bold transition-all shadow-sm ${
               activeTab === 'pedidos'
@@ -254,6 +242,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           >
             <span className="material-symbols-outlined text-xl">receipt_long</span>
             <span>Gestión de Pedidos ({orders.length})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('semaforo')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-label-lg text-sm font-bold transition-all shadow-sm ${
+              activeTab === 'semaforo'
+                ? 'bg-primary text-on-primary shadow-md scale-[1.02]'
+                : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low border border-surface-container-high'
+            }`}
+          >
+            <span className="material-symbols-outlined text-xl">traffic</span>
+            <span>Semáforo de Progreso & Metas</span>
           </button>
         </div>
 
