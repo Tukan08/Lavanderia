@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageType, Order, OrderStatus } from '../types';
 import { getOrders, updateOrderStatus, downloadOrdersCSV, STATUS_CONFIG } from '../utils/orderStorage';
+import { TrafficLightProgress } from '../components/TrafficLightProgress';
 
 interface AdminPageProps {
   onNavigate: (page: PageType, sectionId?: string) => void;
@@ -16,6 +17,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
   const [loginError, setLoginError] = useState('');
 
   const [orders, setOrders] = useState<Order[]>([]);
+  const [activeTab, setActiveTab] = useState<'pedidos' | 'semaforo'>('semaforo');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [activeEditingNoteFolio, setActiveEditingNoteFolio] = useState<string | null>(null);
@@ -228,26 +230,60 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Search & Status Filters */}
-        <div className="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm border border-surface-container-high flex flex-col md:flex-row gap-space-sm items-center justify-between">
-          <div className="relative w-full md:w-96">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">
-              search
-            </span>
-            <input
-              type="text"
-              placeholder="Buscar por folio, cliente, teléfono..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-body-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-surface border border-outline-variant"
-            />
-          </div>
+        {/* Admin Navigation Tabs */}
+        <div className="flex items-center gap-2 border-b border-surface-container-high pb-3">
+          <button
+            onClick={() => setActiveTab('semaforo')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-label-lg text-sm font-bold transition-all shadow-sm ${
+              activeTab === 'semaforo'
+                ? 'bg-primary text-on-primary shadow-md scale-[1.02]'
+                : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low border border-surface-container-high'
+            }`}
+          >
+            <span className="material-symbols-outlined text-xl">traffic</span>
+            <span>Semáforo de Progreso & Metas</span>
+          </button>
 
-          <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
-            <span className="font-label-sm text-label-sm text-on-surface-variant shrink-0">Filtrar:</span>
-            {[
-              { key: 'ALL', label: 'Todos' },
-              { key: 'AGENDADO', label: 'Agendados' },
+          <button
+            onClick={() => setActiveTab('pedidos')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-label-lg text-sm font-bold transition-all shadow-sm ${
+              activeTab === 'pedidos'
+                ? 'bg-primary text-on-primary shadow-md scale-[1.02]'
+                : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low border border-surface-container-high'
+            }`}
+          >
+            <span className="material-symbols-outlined text-xl">receipt_long</span>
+            <span>Gestión de Pedidos ({orders.length})</span>
+          </button>
+        </div>
+
+        {activeTab === 'semaforo' ? (
+          <TrafficLightProgress
+            liveDeliveredCount={deliveredOrders}
+            liveTotalRevenue={totalRevenue}
+          />
+        ) : (
+          <>
+            {/* Search & Status Filters */}
+            <div className="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm border border-surface-container-high flex flex-col md:flex-row gap-space-sm items-center justify-between">
+              <div className="relative w-full md:w-96">
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">
+                  search
+                </span>
+                <input
+                  type="text"
+                  placeholder="Buscar por folio, cliente, teléfono..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-body-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-surface border border-outline-variant"
+                />
+              </div>
+
+              <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+                <span className="font-label-sm text-label-sm text-on-surface-variant shrink-0">Filtrar:</span>
+                {[
+                  { key: 'ALL', label: 'Todos' },
+                  { key: 'AGENDADO', label: 'Agendados' },
               { key: 'EN_CAMINO', label: 'En Camino' },
               { key: 'EN_LAVADO', label: 'En Lavado' },
               { key: 'PLANCHADO', label: 'Planchado' },
@@ -448,6 +484,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
             </div>
           )}
         </div>
+          </>
+        )}
       </div>
     </div>
   );
