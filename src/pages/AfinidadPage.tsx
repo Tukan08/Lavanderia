@@ -14,20 +14,44 @@ interface AffinityGroup {
   id: number;
   title: string;
   subtitle: string;
-  headerBg: string;
+  theme: 'lila' | 'celeste' | 'rosa';
 }
 
 const GROUPS: AffinityGroup[] = [
-  { id: 1, title: '1. Producción y Lavado', subtitle: 'Kilos procesados, ciclos y productividad', headerBg: '#2d8145' },
-  { id: 2, title: '2. Calidad Textil', subtitle: 'Desmanchado, clasificación, suavidad y cero daños', headerBg: '#4777a8' },
-  { id: 3, title: '3. Mantenimiento', subtitle: 'Disponibilidad de lavadoras, secadoras y planchas', headerBg: '#b66a32' },
-  { id: 4, title: '4. Inventarios e Insumos', subtitle: 'Detergentes eco, suavizantes, agua y empaques', headerBg: '#80695e' },
-  { id: 5, title: '5. Logística y Reparto', subtitle: 'Recolección, entregas 24h y rutas a domicilio', headerBg: '#4d9b91' },
-  { id: 6, title: '6. Ventas y Promoción', subtitle: 'Volumen por kilo, cobijas, tenis y planes', headerBg: '#9b5555' },
-  { id: 7, title: '7. Servicio al Cliente', subtitle: 'Rastreo por folio, WhatsApp, quejas y retención', headerBg: '#687b43' },
-  { id: 8, title: '8. Recursos Humanos', subtitle: 'Asistencia, capacitación textil y clima laboral', headerBg: '#6c63a6' },
-  { id: 9, title: '9. Seguridad e Higiene', subtitle: 'Uso de EPP, orden 5S y manejo de químicos', headerBg: '#52616b' },
+  { id: 1, title: '1. Producción y Lavado', subtitle: 'Kilos procesados, ciclos y productividad', theme: 'lila' },
+  { id: 2, title: '2. Calidad Textil', subtitle: 'Desmanchado, clasificación, suavidad y cero daños', theme: 'celeste' },
+  { id: 3, title: '3. Mantenimiento', subtitle: 'Disponibilidad de lavadoras, secadoras y planchas', theme: 'rosa' },
+  { id: 4, title: '4. Inventarios e Insumos', subtitle: 'Detergentes eco, suavizantes, agua y empaques', theme: 'celeste' },
+  { id: 5, title: '5. Logística y Reparto', subtitle: 'Recolección, entregas 24h y rutas a domicilio', theme: 'rosa' },
+  { id: 6, title: '6. Ventas y Promoción', subtitle: 'Volumen por kilo, cobijas, tenis y planes', theme: 'lila' },
+  { id: 7, title: '7. Servicio al Cliente', subtitle: 'Rastreo por folio, WhatsApp, quejas y retención', theme: 'rosa' },
+  { id: 8, title: '8. Recursos Humanos', subtitle: 'Asistencia, capacitación textil y clima laboral', theme: 'lila' },
+  { id: 9, title: '9. Seguridad e Higiene', subtitle: 'Uso de EPP, orden 5S y manejo de químicos', theme: 'celeste' },
 ];
+
+const THEME_STYLES: Record<
+  AffinityGroup['theme'],
+  { col: string; head: string; border: string; btn: string }
+> = {
+  lila: {
+    col: 'bg-primary-fixed/25 border-primary-fixed',
+    head: 'bg-primary-fixed text-on-primary-fixed',
+    border: 'border-l-primary',
+    btn: 'bg-primary-fixed/70 hover:bg-primary-fixed text-primary',
+  },
+  celeste: {
+    col: 'bg-secondary-fixed/25 border-secondary-fixed',
+    head: 'bg-secondary-fixed text-on-secondary-fixed',
+    border: 'border-l-secondary',
+    btn: 'bg-secondary-fixed/70 hover:bg-secondary-fixed text-secondary',
+  },
+  rosa: {
+    col: 'bg-pink-50/75 border-pink-200',
+    head: 'bg-pink-100 text-pink-950',
+    border: 'border-l-pink-500',
+    btn: 'bg-pink-100/80 hover:bg-pink-200 text-pink-900',
+  },
+};
 
 const INITIAL_NOTES: Record<number, string[]> = {
   1: [
@@ -90,8 +114,6 @@ function buildInitialBoard(): Record<number, AffinityNote[]> {
   });
   return board;
 }
-
-const NOTE_COLORS = ['#fff2a8', '#dceaf8', '#dff1d9'];
 
 export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [board, setBoard] = useState<Record<number, AffinityNote[]>>(() => {
@@ -171,28 +193,57 @@ export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <main className="max-w-[1400px] mx-auto my-7 px-4">
-      <article className="bg-white rounded-[12px] p-5 sm:p-8 shadow-[0_5px_20px_rgba(0,0,0,0.08)]">
-        <h1 className="text-[#256f4e] font-bold text-[26px] sm:text-[36px] mt-0 mb-2">
-          Diagrama de Afinidad
-        </h1>
-        <p className="text-[15px] text-[#555] leading-relaxed mb-5">
-          Organización de los temas e indicadores clave de desempeño (KPI) propuestos para{' '}
-          <strong>Lavandería Las Danis</strong>. Las ideas se agrupan por área funcional para facilitar su análisis, seguimiento y mejora continua.
-        </p>
+    <main className="max-w-[1320px] mx-auto my-7 px-4">
+      <article className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span className="inline-block px-3.5 py-1 rounded-full bg-secondary-fixed text-secondary font-bold text-xs uppercase tracking-wider mb-2">
+              Agrupación por Áreas
+            </span>
+            <h1 className="text-primary font-extrabold text-[26px] sm:text-[34px] mt-0 mb-1.5">
+              Diagrama de Afinidad
+            </h1>
+            <p className="text-[14.5px] text-on-surface-variant leading-relaxed m-0 max-w-3xl">
+              Organización visual de ideas e indicadores clave para <strong>Lavandería Las Danis</strong>. Arrastra las tarjetas entre las 9 áreas funcionales o edítalas directamente.
+            </p>
+          </div>
+          <div className="no-print flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={resetBoard}
+              className="bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-bold px-4 py-2 rounded-full text-[13px] transition-colors"
+            >
+              Restablecer ideas
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="bg-secondary-fixed hover:bg-secondary-fixed-dim text-on-secondary-fixed font-bold px-4 py-2 rounded-full text-[13px] transition-colors"
+            >
+              Imprimir diagrama
+            </button>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {GROUPS.map((group) => {
             const notes = board[group.id] || [];
             const isOver = dragOverGroup === group.id;
+            const st = THEME_STYLES[group.theme];
+
             return (
               <section
                 key={group.id}
-                className="rounded-[8px] overflow-hidden min-h-[250px] flex flex-col border border-[#ddd] bg-[#f8f7f4]"
+                className={`rounded-3xl border flex flex-col overflow-hidden transition-all ${st.col}`}
               >
-                <div className="px-3.5 py-3 text-white font-bold" style={{ backgroundColor: group.headerBg }}>
-                  <div className="text-[15px]">{group.title}</div>
-                  <small className="block font-normal opacity-90 mt-0.5 text-[12px] leading-snug">
+                <div className={`px-4 py-3 ${st.head}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-extrabold text-[15px]">{group.title}</span>
+                    <span className="text-[11px] font-bold bg-white/75 px-2 py-0.5 rounded-full">
+                      {notes.length}
+                    </span>
+                  </div>
+                  <small className="block font-medium opacity-85 mt-0.5 text-[12px]">
                     {group.subtitle}
                   </small>
                 </div>
@@ -207,11 +258,11 @@ export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     handleDrop(group.id);
                   }}
-                  className={`p-3 flex flex-wrap content-start gap-2.5 flex-1 min-h-[150px] transition-all ${
-                    isOver ? 'outline-[3px] outline-dashed outline-[#4b9d61] -outline-offset-4 bg-[#eef7f1]' : ''
+                  className={`p-3 flex flex-col gap-2.5 flex-1 min-h-[155px] transition-all ${
+                    isOver ? 'ring-2 ring-dashed ring-primary ring-inset bg-white/60' : ''
                   }`}
                 >
-                  {notes.map((note, idx) => (
+                  {notes.map((note) => (
                     <div
                       key={note.id}
                       draggable
@@ -220,14 +271,13 @@ export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
                         setDragged(null);
                         setDragOverGroup(null);
                       }}
-                      style={{ backgroundColor: NOTE_COLORS[idx % NOTE_COLORS.length] }}
-                      className="w-[calc(50%-5px)] min-h-[86px] p-2.5 pt-3 shadow-[0_2px_5px_rgba(0,0,0,0.14)] relative -rotate-[0.4deg] cursor-grab active:cursor-grabbing"
+                      className={`bg-white rounded-2xl p-3 border border-white border-l-4 ${st.border} shadow-sm hover:shadow transition-all relative cursor-grab active:cursor-grabbing`}
                     >
                       <button
                         type="button"
                         onClick={() => deleteNote(group.id, note.id)}
                         title="Eliminar idea"
-                        className="no-print absolute top-0.5 right-1.5 text-[#333] opacity-55 hover:opacity-100 text-[16px] leading-none font-bold"
+                        className="no-print absolute top-2 right-2.5 text-on-surface-variant/50 hover:text-pink-600 text-[16px] leading-none font-bold"
                       >
                         ×
                       </button>
@@ -235,7 +285,8 @@ export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
                         aria-label="Editar idea"
                         value={note.text}
                         onChange={(e) => updateNoteText(group.id, note.id, e.target.value)}
-                        className="w-full min-h-[62px] resize-y border-0 bg-transparent text-[12px] leading-[1.35] text-[#25302a] outline-none p-0 pr-3"
+                        rows={2}
+                        className="w-full resize-none border-0 bg-transparent text-[13px] leading-snug text-on-surface outline-none p-0 pr-5"
                       />
                     </div>
                   ))}
@@ -244,7 +295,7 @@ export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => addNote(group.id)}
-                  className="no-print mx-3 mb-3 py-2 border border-[#b8c8b9] rounded-[5px] bg-[#e4f2e5] hover:bg-[#d1ead4] text-[#214b2a] font-bold text-[13px] transition-colors"
+                  className={`no-print mx-3 mb-3 py-2 rounded-xl font-bold text-[12.5px] transition-colors ${st.btn}`}
                 >
                   + Agregar idea
                 </button>
@@ -253,33 +304,14 @@ export const AfinidadPage: React.FC<PageProps> = ({ onNavigate }) => {
           })}
         </div>
 
-        <div className="no-print flex flex-wrap items-center justify-center gap-3 mt-6">
-          <button
-            type="button"
-            onClick={resetBoard}
-            className="bg-[#e5e7eb] hover:bg-[#d1d5db] text-[#27313a] font-bold px-4 py-2.5 rounded-[6px] text-[14px]"
-          >
-            Restablecer ideas
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="bg-[#55b98b] hover:bg-[#b8ebd2] text-[#133523] border border-[#256f4e] font-bold px-4 py-2.5 rounded-[6px] text-[14px]"
-          >
-            Imprimir diagrama
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('inicio')}
-            className="bg-[#493b7e] hover:bg-[#3a2e68] text-white font-bold px-4 py-2.5 rounded-[6px] text-[14px]"
-          >
-            ← Regresar al menú principal
-          </button>
-        </div>
-
-        <p className="no-print text-[13px] text-[#666] mt-3.5 text-center">
-          Puedes editar las notas directamente, agregar nuevas y arrastrarlas entre las 9 áreas funcionales.
-        </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('inicio')}
+          className="no-print inline-flex items-center gap-1.5 mt-6 bg-primary-fixed hover:bg-primary-fixed-dim text-primary font-bold px-5 py-2.5 rounded-full transition-colors"
+        >
+          <span className="material-symbols-outlined text-base">arrow_back</span>
+          <span>Regresar al menú principal</span>
+        </button>
       </article>
     </main>
   );

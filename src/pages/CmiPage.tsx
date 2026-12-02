@@ -8,20 +8,20 @@ interface CmiPageProps {
 
 const STATUS_STYLES: Record<SemaforoEstado, { pill: string; dot: string }> = {
   verde: {
-    pill: 'text-[#137333] bg-[#e6f4ea] border-[#a8dab5]',
-    dot: 'bg-[#22a447]',
+    pill: 'text-emerald-800 bg-emerald-50 border-emerald-200',
+    dot: 'bg-emerald-500',
   },
   amarillo: {
-    pill: 'text-[#946200] bg-[#fef7e0] border-[#fde293]',
-    dot: 'bg-[#fbbc04]',
+    pill: 'text-amber-800 bg-amber-50 border-amber-200',
+    dot: 'bg-amber-400',
   },
   rojo: {
-    pill: 'text-[#c5221f] bg-[#fce8e6] border-[#f5c2c7]',
-    dot: 'bg-[#d93025]',
+    pill: 'text-rose-800 bg-rose-50 border-rose-200',
+    dot: 'bg-rose-500',
   },
   sinDatos: {
-    pill: 'text-[#64748b] bg-[#f0f3f6] border-[#cbd5e1]',
-    dot: 'bg-[#94a3b8]',
+    pill: 'text-slate-600 bg-slate-100 border-slate-300',
+    dot: 'bg-slate-400',
   },
 };
 
@@ -31,208 +31,208 @@ export const CmiPage: React.FC<CmiPageProps> = ({ onNavigate }) => {
   const pro = evaluatePerspective(CMI_PERSPECTIVES.procesos);
   const apr = evaluatePerspective(CMI_PERSPECTIVES.aprendizaje);
 
-  const renderStatusButton = (
-    estado: SemaforoEstado,
-    etiqueta: string,
-    targetPage: PageType
-  ) => {
-    const st = STATUS_STYLES[estado];
-    return (
-      <button
-        type="button"
-        onClick={() => onNavigate(targetPage)}
-        className={`inline-flex items-center justify-center gap-2 min-w-[110px] px-3 py-1.5 rounded-full text-[13px] font-bold border-[1.5px] transition-transform hover:scale-105 ${st.pill}`}
-        title={`Abrir perspectiva (${etiqueta})`}
-      >
-        <span className={`w-2.5 h-2.5 rounded-full ${st.dot}`} />
-        <span>{etiqueta}</span>
-      </button>
-    );
-  };
+  const promedioTotal = (fin.promedio + cli.promedio + pro.promedio + apr.promedio) / 4;
+
+  const cards = [
+    {
+      key: 'financiera',
+      title: '1. Perspectiva Financiera',
+      subtitle: 'Costos operativos, traslados y margen',
+      icon: 'payments',
+      eval: fin,
+      targetPage: 'cmi-financiera' as PageType,
+      cardTheme: 'bg-secondary-fixed/30 border-secondary-fixed',
+      iconTheme: 'bg-secondary-fixed text-secondary',
+      accentText: 'text-secondary',
+      items: [
+        { kpi: 'Variación mensual en costos de insumos y servicios', meta: '≤ 5.0%', accion: 'Revisión y ajuste de costos' },
+        { kpi: 'Costo promedio de traslado por pedido', meta: '≤ $35.00', accion: 'Consolidar rutas' },
+        { kpi: 'Margen de utilidad bruta', meta: '≥ 35.0%', accion: 'Control de precios' },
+      ],
+    },
+    {
+      key: 'clientes',
+      title: '2. Perspectiva de Clientes',
+      subtitle: 'Puntualidad 24h, captación y satisfacción',
+      icon: 'groups',
+      eval: cli,
+      targetPage: 'cmi-clientes' as PageType,
+      cardTheme: 'bg-pink-50/75 border-pink-200',
+      iconTheme: 'bg-pink-100 text-pink-700',
+      accentText: 'text-pink-800',
+      items: [
+        { kpi: 'Puntualidad de entrega a domicilio (24h / Express)', meta: '≥ 95.0%', accion: 'Seguimiento por folio' },
+        { kpi: 'Nuevas consultas y pedidos por WhatsApp y web', meta: '≥ 40 /mes', accion: 'Campaña digital local' },
+        { kpi: 'Quejas por prendas dañadas o retrasos', meta: '≤ 1 /mes', accion: 'Inventario inicial' },
+      ],
+    },
+    {
+      key: 'procesos',
+      title: '3. Procesos Internos',
+      subtitle: 'Clasificación, desmanchado y disponibilidad',
+      icon: 'local_laundry_service',
+      eval: pro,
+      targetPage: 'cmi-procesos' as PageType,
+      cardTheme: 'bg-primary-fixed/30 border-primary-fixed',
+      iconTheme: 'bg-primary-fixed text-primary',
+      accentText: 'text-primary',
+      items: [
+        { kpi: 'Porcentaje de prendas con reproceso', meta: '≤ 2.0%', accion: 'Control de desmanchado' },
+        { kpi: 'Cumplimiento de protocolo de clasificación', meta: '≥ 99.0%', accion: 'Checklist tanda única' },
+        { kpi: 'Disponibilidad de equipos de planta', meta: '≥ 95.0%', accion: 'Mantenimiento semanal' },
+      ],
+    },
+    {
+      key: 'aprendizaje',
+      title: '4. Aprendizaje y Crecimiento',
+      subtitle: 'Capacitación textil, retención y 5S',
+      icon: 'school',
+      eval: apr,
+      targetPage: 'cmi-aprendizaje' as PageType,
+      cardTheme: 'bg-surface-container-low border-primary-fixed-dim/70',
+      iconTheme: 'bg-tertiary-fixed text-tertiary',
+      accentText: 'text-tertiary',
+      items: [
+        { kpi: 'Rotación mensual de personal', meta: '≤ 1 /mes', accion: 'Inducción y bienestar' },
+        { kpi: 'Cumplimiento del plan de capacitación', meta: '≥ 100%', accion: 'Talleres cuidado textil' },
+        { kpi: 'Revisiones de seguridad e higiene (5S)', meta: '≥ 4 /mes', accion: 'Bitácora semanal 5S' },
+      ],
+    },
+  ];
 
   return (
-    <main className="max-w-[1140px] mx-auto my-7 px-4">
-      <section className="bg-white rounded-[12px] p-5 sm:p-9 shadow-[0_5px_20px_rgba(0,0,0,0.08)]">
-        <h1 className="text-[#256f4e] font-bold text-[26px] sm:text-[34px] mt-0 mb-2">
-          Cuadro de Mando Integral (CMI)
-        </h1>
-        <p className="text-[15px] text-[#4b5851] mb-6 leading-relaxed">
-          El <strong>Estado</strong> muestra el desempeño global de cada perspectiva (promedio de sus KPI en{' '}
-          <strong>Lavandería Las Danis</strong>). La columna <strong>Punto de vista / Alerta</strong> presenta una recomendación automática según el resultado. Selecciona cualquier perspectiva o su semáforo para consultar y actualizar sus indicadores.
-        </p>
+    <main className="max-w-[1160px] mx-auto my-7 px-4">
+      <section className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70 space-y-6">
+        {/* Header + Global Score */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-primary-fixed/60 pb-5">
+          <div>
+            <span className="inline-block px-3.5 py-1 rounded-full bg-primary-fixed text-primary font-bold text-xs uppercase tracking-wider mb-2">
+              Tablero Estratégico
+            </span>
+            <h1 className="text-primary font-extrabold text-[26px] sm:text-[34px] m-0">
+              Cuadro de Mando Integral (CMI)
+            </h1>
+            <p className="text-[14.5px] text-on-surface-variant mt-1 max-w-2xl">
+              Monitoreo integral de <strong>Lavandería Las Danis</strong>. Selecciona cualquier perspectiva para editar sus valores reales y actualizar el semáforo y las recomendaciones automáticamente.
+            </p>
+          </div>
 
-        <div className="w-full overflow-x-auto">
-          <table className="w-full border-collapse text-left text-[14px] bg-white">
-            <thead>
-              <tr>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[16%]">
-                  Perspectiva
-                </th>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[25%]">
-                  Objetivo Estratégico
-                </th>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[22%]">
-                  Indicador Clave (KPI)
-                </th>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[9%]">
-                  Meta
-                </th>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[12%]">
-                  Acción Propuesta
-                </th>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[10%]">
-                  Estado
-                </th>
-                <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase tracking-wider border border-[#0b1f33] w-[16%]">
-                  Punto de vista / Alerta
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {/* Financiera */}
-              <tr className="border-l-[6px] border-l-[#0070c0]">
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('cmi-financiera')}
-                    className="w-full py-2.5 px-2 rounded-[6px] font-bold text-[14px] bg-[#eaf2f8] border-[1.5px] border-[#0070c0] text-[#0b4f8a] hover:-translate-y-0.5 hover:shadow-md transition-all"
-                  >
-                    Financiera
-                  </button>
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Optimizar costos operativos y proteger el margen ante variaciones de insumos eco-friendly y traslados.
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Variación mensual en costos de insumos y servicios (%)
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-center font-bold">≤ 5%</td>
-                <td className="p-3 border border-[#e2e8f0]">Revisión y Ajuste de Costos</td>
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  {renderStatusButton(fin.estado, fin.etiqueta, 'cmi-financiera')}
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-[12px] text-[#475569] leading-snug">
-                  {fin.alerta}
-                </td>
-              </tr>
-
-              {/* Clientes 1 */}
-              <tr className="border-l-[6px] border-l-[#00b050]">
-                <td className="p-3 border border-[#e2e8f0] text-center" rowSpan={2}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('cmi-clientes')}
-                    className="w-full py-2.5 px-2 rounded-[6px] font-bold text-[14px] bg-[#eafaf1] border-[1.5px] border-[#00b050] text-[#1e7e34] hover:-translate-y-0.5 hover:shadow-md transition-all"
-                  >
-                    Clientes
-                  </button>
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Garantizar entregas puntuales (24h / Express) y trato cercano para fortalecer la preferencia local.
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">Puntualidad de entrega a domicilio (%)</td>
-                <td className="p-3 border border-[#e2e8f0] text-center font-bold">≥ 95%</td>
-                <td className="p-3 border border-[#e2e8f0]">Seguimiento por Folio</td>
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  {renderStatusButton(cli.estado, cli.etiqueta, 'cmi-clientes')}
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-[12px] text-[#475569] leading-snug" rowSpan={2}>
-                  {cli.alerta}
-                </td>
-              </tr>
-
-              {/* Clientes 2 */}
-              <tr className="border-l-[6px] border-l-[#00b050]">
-                <td className="p-3 border border-[#e2e8f0]">
-                  Aumentar la visibilidad de Lavandería Las Danis y captar nuevos hogares mediante canales digitales.
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Nuevas consultas y pedidos por WhatsApp y web
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-center font-bold">≥ 40 /mes</td>
-                <td className="p-3 border border-[#e2e8f0]">Campaña Digital Local</td>
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  {renderStatusButton(cli.estado, cli.etiqueta, 'cmi-clientes')}
-                </td>
-              </tr>
-
-              {/* Procesos Internos */}
-              <tr className="border-l-[6px] border-l-[#ffc000]">
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('cmi-procesos')}
-                    className="w-full py-2.5 px-2 rounded-[6px] font-bold text-[14px] bg-[#fef9e7] border-[1.5px] border-[#ffc000] text-[#9c7100] hover:-translate-y-0.5 hover:shadow-md transition-all"
-                  >
-                    Procesos Internos
-                  </button>
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Estandarizar clasificación por fibra, lavado en tanda única y desmanchado para asegurar la calidad textil.
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Porcentaje de prendas con reproceso (%)
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-center font-bold">≤ 2%</td>
-                <td className="p-3 border border-[#e2e8f0]">Control de Calidad Textil</td>
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  {renderStatusButton(pro.estado, pro.etiqueta, 'cmi-procesos')}
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-[12px] text-[#475569] leading-snug">
-                  {pro.alerta}
-                </td>
-              </tr>
-
-              {/* Aprendizaje y Crecimiento */}
-              <tr className="border-l-[6px] border-l-[#7030a0]">
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('cmi-aprendizaje')}
-                    className="w-full py-2.5 px-2 rounded-[6px] font-bold text-[14px] bg-[#f4ecf7] border-[1.5px] border-[#7030a0] text-[#5b2c6f] hover:-translate-y-0.5 hover:shadow-md transition-all"
-                  >
-                    Aprendizaje y Crecimiento
-                  </button>
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Capacitar al personal en fibras delicadas, mantener clima laboral positivo y cultura 5S.
-                </td>
-                <td className="p-3 border border-[#e2e8f0]">
-                  Rotación de personal (bajas registradas en el mes)
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-center font-bold">≤ 1 /mes</td>
-                <td className="p-3 border border-[#e2e8f0]">Programa de Inducción</td>
-                <td className="p-3 border border-[#e2e8f0] text-center">
-                  {renderStatusButton(apr.estado, apr.etiqueta, 'cmi-aprendizaje')}
-                </td>
-                <td className="p-3 border border-[#e2e8f0] text-[12px] text-[#475569] leading-snug">
-                  {apr.alerta}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="bg-gradient-to-br from-primary-fixed/60 via-pink-50 to-secondary-fixed/60 rounded-2xl p-4 border border-primary-fixed min-w-[210px] text-center">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant block">
+              Desempeño Global CMI
+            </span>
+            <span className="text-[30px] font-extrabold text-primary leading-tight block mt-0.5">
+              {promedioTotal.toFixed(1)}%
+            </span>
+            <div className="w-full h-2 bg-white/80 rounded-full overflow-hidden mt-2">
+              <div
+                className="h-full bg-gradient-to-r from-primary via-pink-400 to-secondary rounded-full transition-all"
+                style={{ width: `${Math.min(promedioTotal, 100)}%` }}
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Leyenda */}
-        <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 text-[12.5px] text-[#555]">
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#22a447]" /> Verde: cumple la meta (≥ 100%)
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#fbbc04]" /> Amarillo: requiere atención (85% – 99%)
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#d93025]" /> Rojo: requiere mejora (&lt; 85%)
-          </span>
+        {/* 2x2 Perspective Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {cards.map((card) => {
+            const st = STATUS_STYLES[card.eval.estado];
+            return (
+              <div
+                key={card.key}
+                className={`rounded-3xl border p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-all ${card.cardTheme}`}
+              >
+                <div className="space-y-4">
+                  {/* Card Header */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${card.iconTheme}`}>
+                        <span className="material-symbols-outlined text-2xl">{card.icon}</span>
+                      </div>
+                      <div>
+                        <h2 className={`font-extrabold text-[18px] m-0 ${card.accentText}`}>
+                          {card.title}
+                        </h2>
+                        <p className="text-[12.5px] text-on-surface-variant m-0">
+                          {card.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(card.targetPage)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold border shrink-0 transition-transform hover:scale-105 ${st.pill}`}
+                    >
+                      <span className={`w-2 h-2 rounded-full ${st.dot}`} />
+                      <span>{card.eval.etiqueta} ({card.eval.promedio.toFixed(0)}%)</span>
+                    </button>
+                  </div>
+
+                  {/* KPI Rows */}
+                  <div className="space-y-2">
+                    {card.items.map((item) => (
+                      <div
+                        key={item.kpi}
+                        className="bg-white/85 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 border border-white"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[13px] font-semibold text-on-surface truncate">
+                            {item.kpi}
+                          </div>
+                          <div className="text-[11.5px] text-on-surface-variant">
+                            Acción: {item.accion}
+                          </div>
+                        </div>
+                        <span className="shrink-0 px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-bold text-[12px]">
+                          {item.meta}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Alert + Action */}
+                <div className="pt-3 border-t border-white/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-[12.5px] text-on-surface-variant m-0 leading-snug">
+                    <strong className="text-on-surface">Punto de vista:</strong> {card.eval.alerta}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(card.targetPage)}
+                    className="shrink-0 bg-white hover:bg-primary hover:text-white text-primary font-bold text-[12.5px] px-4 py-2 rounded-full border border-primary-fixed-dim transition-colors"
+                  >
+                    Editar KPIs →
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('inicio')}
-          className="inline-block mt-6 bg-[#55b98b] hover:bg-[#b8ebd2] text-[#133523] font-bold px-5 py-3 rounded-[6px] border border-[#256f4e] transition-colors"
-        >
-          ← Regresar al menú principal
-        </button>
+        {/* Leyenda y Regresar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12.5px] text-on-surface-variant">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Verde: cumple meta (≥ 100%)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Amarillo: atención (85% – 99%)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Rojo: mejora (&lt; 85%)
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('inicio')}
+            className="inline-flex items-center gap-1.5 bg-primary-fixed hover:bg-primary-fixed-dim text-primary font-bold px-5 py-2.5 rounded-full transition-colors self-start sm:self-auto"
+          >
+            <span className="material-symbols-outlined text-base">arrow_back</span>
+            <span>Regresar al menú principal</span>
+          </button>
+        </div>
       </section>
     </main>
   );

@@ -84,125 +84,145 @@ export const FodaPage: React.FC<PageProps> = ({ onNavigate }) => {
     }
   };
 
+  const quadrants = [
+    {
+      key: 'fortalezas' as const,
+      title: 'Fortalezas',
+      sub: 'Factores internos positivos',
+      icon: 'verified',
+      boxCls: 'bg-primary-fixed/35 border-primary-fixed',
+      badgeCls: 'bg-primary-fixed text-primary',
+    },
+    {
+      key: 'oportunidades' as const,
+      title: 'Oportunidades',
+      sub: 'Factores externos favorables',
+      icon: 'trending_up',
+      boxCls: 'bg-secondary-fixed/35 border-secondary-fixed',
+      badgeCls: 'bg-secondary-fixed text-secondary',
+    },
+    {
+      key: 'debilidades' as const,
+      title: 'Debilidades',
+      sub: 'Áreas internas de mejora',
+      icon: 'build_circle',
+      boxCls: 'bg-pink-50/80 border-pink-200',
+      badgeCls: 'bg-pink-100 text-pink-800',
+    },
+    {
+      key: 'amenazas' as const,
+      title: 'Amenazas',
+      sub: 'Riesgos del entorno',
+      icon: 'shield',
+      boxCls: 'bg-surface-container-low border-primary-fixed-dim/70',
+      badgeCls: 'bg-tertiary-fixed text-tertiary',
+    },
+  ];
+
+  const cameCards = [
+    {
+      letra: 'C',
+      titulo: 'Corregir Debilidades',
+      texto:
+        'Implementar programación escalonada de cargas en horas pico, optimizar rutas de reparto por zona y mantener mantenimiento preventivo semanal en secadoras y planchas.',
+      cls: 'bg-pink-50/75 border-pink-200',
+      badge: 'bg-pink-100 text-pink-800',
+    },
+    {
+      letra: 'A',
+      titulo: 'Afrontar Amenazas',
+      texto:
+        'Negociar compras por volumen de detergentes biodegradables, usar tecnología de bajo consumo hídrico/eléctrico y diferenciarse del autoservicio mediante cuidado boutique a domicilio.',
+      cls: 'bg-surface-container-low border-primary-fixed-dim/70',
+      badge: 'bg-tertiary-fixed text-tertiary',
+    },
+    {
+      letra: 'M',
+      titulo: 'Mantener Fortalezas',
+      texto:
+        'Conservar el lavado en tanda única, los insumos hipoalergénicos de alta calidad, la puntualidad del servicio Express 24h y el rastreo transparente por folio.',
+      cls: 'bg-primary-fixed/35 border-primary-fixed',
+      badge: 'bg-primary-fixed text-primary',
+    },
+    {
+      letra: 'E',
+      titulo: 'Explotar Oportunidades',
+      texto:
+        'Cerrar convenios con Airbnb, hoteles boutique y gimnasios; lanzar suscripciones mensuales familiares y reforzar la captación digital por WhatsApp y redes sociales.',
+      cls: 'bg-secondary-fixed/35 border-secondary-fixed',
+      badge: 'bg-secondary-fixed text-secondary',
+    },
+  ];
+
   return (
-    <main className="max-w-[1200px] mx-auto my-7 px-4 space-y-8">
-      {/* Título */}
-      <div className="bg-[#354b60] text-white text-center py-5 px-4 rounded-[10px] shadow-sm">
-        <h1 className="m-0 text-[26px] sm:text-[32px] font-semibold tracking-[2px]">
-          ANÁLISIS FODA Y CAME
-        </h1>
-        <p className="text-[14px] text-white/85 mt-1 mb-0">
-          Diagnóstico estratégico integral de Lavandería Las Danis
-        </p>
-      </div>
-
-      {/* Layout FODA clásico del profesor con cruz central y círculo de 4 colores */}
-      <section className="relative bg-[#f7f3ef] rounded-[12px] p-5 sm:p-8 border border-[#e3ddd5] shadow-sm">
-        <div className="relative grid grid-cols-1 md:grid-cols-[1fr_290px_1fr] md:grid-rows-2 gap-6 items-center min-h-[620px]">
-          {/* Líneas centrales en desktop */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[5px] -translate-x-1/2 bg-[#354b60] z-0" />
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-[5px] -translate-y-1/2 bg-[#354b60] z-0" />
-
-          {/* FORTALEZAS */}
-          <div className="relative z-10 bg-[#f7f3ef] p-4 rounded-lg md:col-start-1 md:row-start-1">
-            <h2 className="text-[23px] font-bold text-center text-[#ae3d25] mb-3">FORTALEZAS</h2>
-            <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#3d4d5b]">
-              {fodaData.fortalezas.map((item, idx) => (
-                <li key={idx} className="group relative pr-5">
-                  <span>{item}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete('fortalezas', idx)}
-                    className="no-print opacity-0 group-hover:opacity-100 absolute right-0 top-0 text-red-600 font-bold text-sm"
-                    title="Eliminar"
-                  >
-                    ×
-                  </button>
-                </li>
-              ))}
-            </ul>
+    <main className="max-w-[1160px] mx-auto my-7 px-4 space-y-6">
+      {/* Matriz FODA Pastel */}
+      <section className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-primary-fixed/60 pb-4">
+          <div>
+            <span className="inline-block px-3.5 py-1 rounded-full bg-primary-fixed text-primary font-bold text-xs uppercase tracking-wider mb-2">
+              Planeación Estratégica
+            </span>
+            <h1 className="text-primary font-extrabold text-[26px] sm:text-[34px] m-0">
+              Análisis FODA y Matriz CAME
+            </h1>
+            <p className="text-[14.5px] text-on-surface-variant mt-1 m-0">
+              Diagnóstico integral de <strong>Lavandería Las Danis</strong> para toma de decisiones y planes de acción.
+            </p>
           </div>
-
-          {/* OPORTUNIDADES */}
-          <div className="relative z-10 bg-[#f7f3ef] p-4 rounded-lg md:col-start-3 md:row-start-1">
-            <h2 className="text-[23px] font-bold text-center text-[#708477] mb-3">OPORTUNIDADES</h2>
-            <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#3d4d5b]">
-              {fodaData.oportunidades.map((item, idx) => (
-                <li key={idx} className="group relative pr-5">
-                  <span>{item}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete('oportunidades', idx)}
-                    className="no-print opacity-0 group-hover:opacity-100 absolute right-0 top-0 text-red-600 font-bold text-sm"
-                    title="Eliminar"
-                  >
-                    ×
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* CÍRCULO CENTRAL */}
-          <div className="relative z-20 flex items-center justify-center md:col-start-2 md:row-start-1 md:row-span-2 order-first md:order-none py-3">
-            <div
-              className="w-[230px] h-[230px] sm:w-[270px] sm:h-[270px] rounded-full flex items-center justify-center relative shadow-md"
-              style={{
-                background:
-                  'conic-gradient(#708477 0deg 90deg, #b99a37 90deg 180deg, #62819b 180deg 270deg, #ae3d25 270deg 360deg)',
-              }}
-            >
-              <div className="w-[155px] h-[155px] sm:w-[185px] sm:h-[185px] rounded-full bg-[#f7f3ef] border-[5px] border-[#dedbd6] flex items-center justify-center">
-                <span className="text-[40px] sm:text-[46px] font-bold text-[#354b60]">FODA</span>
-              </div>
-            </div>
-          </div>
-
-          {/* DEBILIDADES */}
-          <div className="relative z-10 bg-[#f7f3ef] p-4 rounded-lg md:col-start-1 md:row-start-2">
-            <h2 className="text-[23px] font-bold text-center text-[#62819b] mb-3">DEBILIDADES</h2>
-            <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#3d4d5b]">
-              {fodaData.debilidades.map((item, idx) => (
-                <li key={idx} className="group relative pr-5">
-                  <span>{item}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete('debilidades', idx)}
-                    className="no-print opacity-0 group-hover:opacity-100 absolute right-0 top-0 text-red-600 font-bold text-sm"
-                    title="Eliminar"
-                  >
-                    ×
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* AMENAZAS */}
-          <div className="relative z-10 bg-[#f7f3ef] p-4 rounded-lg md:col-start-3 md:row-start-2">
-            <h2 className="text-[23px] font-bold text-center text-[#b99a37] mb-3">AMENAZAS</h2>
-            <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#3d4d5b]">
-              {fodaData.amenazas.map((item, idx) => (
-                <li key={idx} className="group relative pr-5">
-                  <span>{item}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete('amenazas', idx)}
-                    className="no-print opacity-0 group-hover:opacity-100 absolute right-0 top-0 text-red-600 font-bold text-sm"
-                    title="Eliminar"
-                  >
-                    ×
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="no-print bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-bold px-4 py-2 rounded-full text-[13px] self-start md:self-auto transition-colors"
+          >
+            Restablecer sugeridos
+          </button>
         </div>
 
-        {/* Barra rápida para agregar punto al FODA */}
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-5">
+          {quadrants.map((q) => (
+            <div key={q.key} className={`rounded-3xl border p-5 space-y-3 ${q.boxCls}`}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className={`w-10 h-10 rounded-2xl flex items-center justify-center ${q.badgeCls}`}>
+                    <span className="material-symbols-outlined text-xl">{q.icon}</span>
+                  </span>
+                  <div>
+                    <h2 className="font-extrabold text-[18px] text-on-surface m-0">{q.title}</h2>
+                    <span className="text-[12px] text-on-surface-variant">{q.sub}</span>
+                  </div>
+                </div>
+                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${q.badgeCls}`}>
+                  {fodaData[q.key].length} pts
+                </span>
+              </div>
+
+              <ul className="space-y-2 m-0 p-0 list-none">
+                {fodaData[q.key].map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="group bg-white/90 rounded-xl px-3.5 py-2.5 text-[13.5px] text-on-surface flex items-start justify-between gap-2 border border-white shadow-2xs"
+                  >
+                    <span>• {item}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(q.key, idx)}
+                      className="no-print opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-pink-600 font-bold text-sm shrink-0"
+                      title="Eliminar"
+                    >
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Barra para agregar puntos al FODA */}
         <form
           onSubmit={handleAdd}
-          className="no-print mt-6 pt-5 border-t border-[#dcd6cc] flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center"
+          className="no-print pt-4 border-t border-primary-fixed/60 flex flex-col sm:flex-row gap-2.5"
         >
           <select
             value={newPoint.quadrant}
@@ -212,7 +232,7 @@ export const FodaPage: React.FC<PageProps> = ({ onNavigate }) => {
                 quadrant: e.target.value as keyof typeof DEFAULT_FODA,
               }))
             }
-            className="px-3 py-2 rounded-[6px] border border-[#cbd5e1] bg-white text-[14px] font-semibold text-[#354b60]"
+            className="px-4 py-2.5 rounded-full border border-primary-fixed-dim bg-surface-container-low text-[13.5px] font-bold text-primary focus:outline-none"
           >
             <option value="fortalezas">Fortalezas</option>
             <option value="oportunidades">Oportunidades</option>
@@ -221,80 +241,57 @@ export const FodaPage: React.FC<PageProps> = ({ onNavigate }) => {
           </select>
           <input
             type="text"
-            placeholder="Agregar nuevo punto al FODA..."
+            placeholder="Escribe un nuevo punto estratégico para el FODA..."
             value={newPoint.text}
             onChange={(e) => setNewPoint((prev) => ({ ...prev, text: e.target.value }))}
-            className="flex-1 px-3 py-2 rounded-[6px] border border-[#cbd5e1] bg-white text-[14px]"
+            className="flex-1 px-4 py-2.5 rounded-full border border-primary-fixed-dim bg-white text-[13.5px] focus:outline-none focus:border-primary"
           />
           <button
             type="submit"
-            className="bg-[#354b60] hover:bg-[#27394a] text-white font-bold px-4 py-2 rounded-[6px] text-[14px]"
+            className="bg-primary hover:bg-primary-container text-on-primary font-bold px-5 py-2.5 rounded-full text-[13.5px] transition-colors"
           >
             + Agregar
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="bg-[#e5e7eb] hover:bg-[#d1d5db] text-[#27313a] font-bold px-4 py-2 rounded-[6px] text-[14px]"
-          >
-            Restablecer
           </button>
         </form>
       </section>
 
-      {/* ANÁLISIS CAME */}
-      <section className="bg-white rounded-[12px] p-6 sm:p-9 shadow-[0_4px_15px_rgba(0,0,0,0.08)]">
-        <h2 className="text-center text-[#354b60] text-[26px] font-bold mt-0 mb-2">
-          ANÁLISIS CAME
-        </h2>
-        <p className="text-center text-[#4b5851] max-w-2xl mx-auto mb-6 leading-relaxed text-[15px]">
-          El análisis CAME complementa al FODA, ya que permite establecer acciones concretas para mejorar la operación y competitividad de <strong>Lavandería Las Danis</strong>.
-        </p>
+      {/* Matriz CAME */}
+      <section className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70 space-y-5">
+        <div>
+          <span className="inline-block px-3.5 py-1 rounded-full bg-secondary-fixed text-secondary font-bold text-xs uppercase tracking-wider mb-2">
+            Plan de Acción
+          </span>
+          <h2 className="text-primary font-extrabold text-[24px] m-0">
+            Estrategias CAME
+          </h2>
+          <p className="text-[14.5px] text-on-surface-variant mt-1 m-0">
+            Acciones concretas derivadas del diagnóstico FODA para fortalecer la operación diaria de Lavandería Las Danis.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 border-l-[5px] border-l-[#708477] bg-[#f5f5f2] rounded-r-[6px]">
-            <h3 className="mt-0 mb-2 text-[#354b60] font-bold text-[18px]">
-              C - Corregir debilidades
-            </h3>
-            <p className="text-[14.5px] leading-relaxed text-[#3d4d5b] m-0">
-              Implementar programación escalonada de cargas en horas pico, optimizar rutas de reparto por zona y establecer mantenimiento preventivo semanal en secadoras y planchas.
-            </p>
-          </div>
-
-          <div className="p-5 border-l-[5px] border-l-[#b99a37] bg-[#f5f5f2] rounded-r-[6px]">
-            <h3 className="mt-0 mb-2 text-[#354b60] font-bold text-[18px]">
-              A - Afrontar amenazas
-            </h3>
-            <p className="text-[14.5px] leading-relaxed text-[#3d4d5b] m-0">
-              Negociar compras por volumen de detergentes biodegradables, usar tecnología de bajo consumo hídrico/eléctrico y diferenciarse del autoservicio mediante cuidado boutique y entrega a domicilio.
-            </p>
-          </div>
-
-          <div className="p-5 border-l-[5px] border-l-[#ae3d25] bg-[#f5f5f2] rounded-r-[6px]">
-            <h3 className="mt-0 mb-2 text-[#354b60] font-bold text-[18px]">
-              M - Mantener fortalezas
-            </h3>
-            <p className="text-[14.5px] leading-relaxed text-[#3d4d5b] m-0">
-              Conservar el lavado en tanda única, los insumos hipoalergénicos de alta calidad, la puntualidad del servicio Express 24h y el rastreo transparente por folio.
-            </p>
-          </div>
-
-          <div className="p-5 border-l-[5px] border-l-[#62819b] bg-[#f5f5f2] rounded-r-[6px]">
-            <h3 className="mt-0 mb-2 text-[#354b60] font-bold text-[18px]">
-              E - Explotar oportunidades
-            </h3>
-            <p className="text-[14.5px] leading-relaxed text-[#3d4d5b] m-0">
-              Cerrar convenios con Airbnb, hoteles boutique y gimnasios; lanzar suscripciones mensuales familiares y reforzar la captación digital por WhatsApp y redes sociales.
-            </p>
-          </div>
+          {cameCards.map((c) => (
+            <div key={c.letra} className={`rounded-2xl border p-5 space-y-2 ${c.cls}`}>
+              <div className="flex items-center gap-2.5">
+                <span className={`w-9 h-9 rounded-xl font-extrabold text-[16px] flex items-center justify-center ${c.badge}`}>
+                  {c.letra}
+                </span>
+                <h3 className="font-bold text-[17px] text-on-surface m-0">{c.titulo}</h3>
+              </div>
+              <p className="text-[13.5px] text-on-surface-variant leading-relaxed m-0">
+                {c.texto}
+              </p>
+            </div>
+          ))}
         </div>
 
         <button
           type="button"
           onClick={() => onNavigate('inicio')}
-          className="no-print inline-block mt-6 bg-[#55b98b] hover:bg-[#b8ebd2] text-[#133523] font-bold px-5 py-3 rounded-[6px] border border-[#256f4e] transition-colors"
+          className="no-print inline-flex items-center gap-1.5 bg-primary-fixed hover:bg-primary-fixed-dim text-primary font-bold px-5 py-2.5 rounded-full transition-colors"
         >
-          ← Regresar al menú principal
+          <span className="material-symbols-outlined text-base">arrow_back</span>
+          <span>Regresar al menú principal</span>
         </button>
       </section>
     </main>

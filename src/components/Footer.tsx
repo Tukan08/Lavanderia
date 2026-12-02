@@ -7,11 +7,11 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="no-print w-full mt-8 border-t border-[#dcd7ce] bg-[#eae6df] text-[#4c554f]">
-      <div className="max-w-[1120px] mx-auto px-5 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px]">
+    <footer className="no-print w-full mt-10 border-t border-primary-fixed/70 bg-surface-container-low text-on-surface-variant">
+      <div className="max-w-[1160px] mx-auto px-5 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px]">
         <div className="text-center md:text-left">
-          <strong className="text-[#26332b]">Lavandería Las Danis</strong> · Frescura, Cuidado y Suavidad Textil
-          <div className="text-[12px] text-[#6b726e] mt-0.5">
+          <strong className="text-primary font-bold">Lavandería Las Danis</strong> · Frescura, Cuidado y Suavidad Textil
+          <div className="text-[12px] text-on-surface-variant/80 mt-0.5">
             Av. Insurgentes Sur 450, Col. Roma Sur, CDMX · Tel / WhatsApp: +52 735 379 7626 · Lun–Vie 08:00–20:30, Sáb 09:00–15:00
           </div>
         </div>
@@ -19,31 +19,31 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('inicio')}
-            className="hover:text-[#256f4e] underline-offset-2 hover:underline"
+            className="hover:text-primary transition-colors"
           >
             Menú Principal
           </button>
-          <span>·</span>
+          <span className="text-primary-fixed-dim">•</span>
           <button
             type="button"
             onClick={() => onNavigate('servicios')}
-            className="hover:text-[#256f4e] underline-offset-2 hover:underline"
+            className="hover:text-primary transition-colors"
           >
             Servicios
           </button>
-          <span>·</span>
+          <span className="text-primary-fixed-dim">•</span>
           <button
             type="button"
             onClick={() => onNavigate('agendar')}
-            className="hover:text-[#256f4e] underline-offset-2 hover:underline"
+            className="hover:text-primary transition-colors"
           >
             Agendar
           </button>
-          <span>·</span>
+          <span className="text-primary-fixed-dim">•</span>
           <button
             type="button"
             onClick={() => onNavigate('rastreo')}
-            className="hover:text-[#256f4e] underline-offset-2 hover:underline"
+            className="hover:text-primary transition-colors"
           >
             Rastreo
           </button>

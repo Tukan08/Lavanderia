@@ -15,10 +15,29 @@ interface CmiPerspectivaPageProps {
 }
 
 const BADGE_CLASSES: Record<SemaforoEstado, string> = {
-  verde: 'bg-[#e6f4ea] text-[#137333] border-[#a8dab5]',
-  amarillo: 'bg-[#fef7e0] text-[#b06000] border-[#fde293]',
-  rojo: 'bg-[#fce8e6] text-[#c5221f] border-[#f5c2c7]',
-  sinDatos: 'bg-[#f0f3f6] text-[#64748b] border-[#cbd5e1]',
+  verde: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  amarillo: 'bg-amber-50 text-amber-800 border-amber-200',
+  rojo: 'bg-rose-50 text-rose-800 border-rose-200',
+  sinDatos: 'bg-slate-100 text-slate-600 border-slate-300',
+};
+
+const PERSPECTIVE_PASTEL: Record<PerspectiveId, { header: string; card: string }> = {
+  financiera: {
+    header: 'bg-secondary-fixed text-on-secondary-fixed border-secondary-fixed-dim',
+    card: 'bg-secondary-fixed/20 border-secondary-fixed',
+  },
+  clientes: {
+    header: 'bg-pink-100 text-pink-950 border-pink-200',
+    card: 'bg-pink-50/70 border-pink-200',
+  },
+  procesos: {
+    header: 'bg-primary-fixed text-on-primary-fixed border-primary-fixed-dim',
+    card: 'bg-primary-fixed/25 border-primary-fixed',
+  },
+  aprendizaje: {
+    header: 'bg-tertiary-fixed text-on-tertiary-fixed border-tertiary-fixed-dim',
+    card: 'bg-surface-container-low border-primary-fixed-dim/60',
+  },
 };
 
 export const CmiPerspectivaPage: React.FC<CmiPerspectivaPageProps> = ({
@@ -26,6 +45,7 @@ export const CmiPerspectivaPage: React.FC<CmiPerspectivaPageProps> = ({
   onNavigate,
 }) => {
   const config = CMI_PERSPECTIVES[perspectiveId];
+  const theme = PERSPECTIVE_PASTEL[perspectiveId];
   const [values, setValues] = useState<Record<'val1' | 'val2' | 'val3', number>>(() =>
     readKpiValues(config)
   );
@@ -36,7 +56,7 @@ export const CmiPerspectivaPage: React.FC<CmiPerspectivaPageProps> = ({
     const nextVal = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
     setValues((prev) => ({ ...prev, [key]: nextVal }));
     saveKpiValue(config, key, nextVal);
-    setSavedNotice('Guardado automáticamente en el navegador');
+    setSavedNotice('Guardado automáticamente');
   };
 
   const handleReset = () => {
@@ -69,115 +89,111 @@ export const CmiPerspectivaPage: React.FC<CmiPerspectivaPageProps> = ({
   }
 
   return (
-    <main className="max-w-[1120px] mx-auto my-7 px-4">
-      <section className="bg-white rounded-[12px] p-5 sm:p-9 shadow-[0_5px_20px_rgba(0,0,0,0.08)]">
-        {/* Encabezado de Perspectiva */}
-        <div
-          className="text-white px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-bold text-[16px] rounded-t-[8px]"
-          style={{ backgroundColor: config.colorHex }}
-        >
-          <span>
-            {config.numero}. PERSPECTIVA {config.nombre.toUpperCase()}
-          </span>
-          <span className="text-[12px] font-normal tracking-wide opacity-95">
-            {config.subtitulo}
-          </span>
+    <main className="max-w-[1060px] mx-auto my-7 px-4">
+      <section className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70 space-y-6">
+        {/* Pastel Header Banner */}
+        <div className={`rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${theme.header}`}>
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider opacity-80 block mb-1">
+              {config.subtitulo}
+            </span>
+            <h1 className="font-extrabold text-[22px] sm:text-[28px] m-0">
+              {config.numero}. Perspectiva {config.nombre}
+            </h1>
+          </div>
+          <div className="bg-white/85 rounded-2xl px-4 py-2.5 flex items-center gap-3 self-start sm:self-auto">
+            <div>
+              <span className="text-[11px] text-on-surface-variant font-semibold block">
+                Cumplimiento Global
+              </span>
+              <span className="text-[22px] font-extrabold text-primary leading-none">
+                {promedio.toFixed(1)}%
+              </span>
+            </div>
+            <span
+              className={`px-3 py-1 rounded-full font-bold text-[12px] border ${BADGE_CLASSES[globalEstado]}`}
+            >
+              {globalEtiqueta} · {globalTexto}
+            </span>
+          </div>
         </div>
 
-        <div className="w-full overflow-x-auto border border-[#e2e8f0] rounded-b-[8px]">
-          <table className="w-full border-collapse text-left text-[14px]">
-            <thead>
-              <tr className="bg-[#f8fafc] text-[#334155] text-[12px] uppercase">
-                <th className="p-3 border border-[#e2e8f0] text-center w-[28%]">
-                  Objetivo Estratégico
-                </th>
-                <th className="p-3 border border-[#e2e8f0] text-center w-[26%]">
-                  Indicador Clave (KPI)
-                </th>
-                <th className="p-3 border border-[#e2e8f0] text-center w-[10%]">Meta</th>
-                <th className="p-3 border border-[#e2e8f0] text-center w-[15%]">
-                  Valor Actual
-                </th>
-                <th className="p-3 border border-[#e2e8f0] text-center w-[13%]">
-                  Acción Propuesta
-                </th>
-                <th className="p-3 border border-[#e2e8f0] text-center w-[8%]">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {config.kpis.map((kpi, idx) => {
-                const res = evals[idx];
-                return (
-                  <tr key={kpi.id} className="hover:bg-[#fafcfb]">
-                    <td className="p-3 border border-[#e2e8f0]">{kpi.objetivo}</td>
-                    <td className="p-3 border border-[#e2e8f0]">{kpi.indicador}</td>
-                    <td className="p-3 border border-[#e2e8f0] text-center font-semibold">
-                      {kpi.metaTexto}
-                    </td>
-                    <td className="p-3 border border-[#e2e8f0] text-center">
-                      <input
-                        type="number"
-                        step={kpi.step}
-                        min={0}
-                        value={values[kpi.id]}
-                        onChange={(e) => handleChange(kpi.id, e.target.value)}
-                        className="w-24 px-2 py-1.5 text-center border border-[#cbd5e1] rounded-[5px] font-bold text-[#1e293b] focus:outline-none focus:border-[#493b7e]"
-                      />
-                    </td>
-                    <td className="p-3 border border-[#e2e8f0] text-[13px]">{kpi.accion}</td>
-                    <td className="p-3 border border-[#e2e8f0] text-center">
-                      <span
-                        className={`inline-block px-3.5 py-1 rounded-full font-bold text-[12.5px] border-[1.5px] ${
-                          BADGE_CLASSES[res.estado]
-                        }`}
-                      >
-                        {res.etiqueta}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
+        {/* Interactive KPI Cards */}
+        <div className="space-y-4">
+          {config.kpis.map((kpi, idx) => {
+            const res = evals[idx];
+            return (
+              <div
+                key={kpi.id}
+                className={`rounded-2xl border p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 ${theme.card}`}
+              >
+                <div className="space-y-1.5 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white text-primary font-bold text-[11px] border border-primary-fixed">
+                      Meta: {kpi.metaTexto}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-on-surface-variant font-semibold text-[11px]">
+                      Acción: {kpi.accion}
+                    </span>
+                  </div>
+                  <h2 className="font-bold text-[16px] text-on-surface m-0">
+                    {kpi.indicador}
+                  </h2>
+                  <p className="text-[13px] text-on-surface-variant m-0">
+                    {kpi.objetivo}
+                  </p>
+                  <div className="w-full max-w-md h-2 bg-white rounded-full overflow-hidden mt-2">
+                    <div
+                      className="h-full bg-gradient-to-r from-primary via-pink-400 to-secondary rounded-full transition-all"
+                      style={{ width: `${res.cumplimiento}%` }}
+                    />
+                  </div>
+                </div>
 
-              <tr className="bg-[#f8fafc] font-bold">
-                <td colSpan={2} className="p-3.5 border border-[#e2e8f0] text-center">
-                  PROMEDIO / DESEMPEÑO GLOBAL {config.nombre.toUpperCase()}:
-                </td>
-                <td className="p-3.5 border border-[#e2e8f0] text-center">Cumplimiento</td>
-                <td className="p-3.5 border border-[#e2e8f0] text-center text-[16px]">
-                  {promedio.toFixed(1)}%
-                </td>
-                <td className="p-3.5 border border-[#e2e8f0] text-[#1e293b]">{globalTexto}</td>
-                <td className="p-3.5 border border-[#e2e8f0] text-center">
+                <div className="flex items-center gap-3 shrink-0 bg-white/85 p-3 rounded-2xl border border-white">
+                  <label className="text-[12px] font-bold text-on-surface-variant">
+                    Valor actual:
+                    <input
+                      type="number"
+                      step={kpi.step}
+                      min={0}
+                      value={values[kpi.id]}
+                      onChange={(e) => handleChange(kpi.id, e.target.value)}
+                      className="ml-2 w-24 px-2.5 py-1.5 text-center border border-primary-fixed-dim rounded-xl font-bold text-on-surface bg-surface focus:outline-none focus:border-primary"
+                    />
+                  </label>
                   <span
-                    className={`inline-block px-3.5 py-1 rounded-full font-bold text-[12.5px] border-[1.5px] ${BADGE_CLASSES[globalEstado]}`}
+                    className={`px-3 py-1 rounded-full font-bold text-[12px] border ${BADGE_CLASSES[res.estado]}`}
                   >
-                    {globalEtiqueta}
+                    {res.etiqueta}
                   </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        {/* Footer Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('cmi')}
-              className="bg-[#55b98b] hover:bg-[#b8ebd2] text-[#133523] font-bold px-4 py-2.5 rounded-[6px] border border-[#256f4e] transition-colors"
+              className="inline-flex items-center gap-1.5 bg-primary-fixed hover:bg-primary-fixed-dim text-primary font-bold px-5 py-2.5 rounded-full transition-colors"
             >
-              ← Regresar al CMI
+              <span className="material-symbols-outlined text-base">arrow_back</span>
+              <span>Regresar al CMI</span>
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="bg-[#e5e7eb] hover:bg-[#d1d5db] text-[#27313a] font-bold px-4 py-2.5 rounded-[6px] transition-colors text-[14px]"
+              className="bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-bold px-4 py-2.5 rounded-full transition-colors text-[13.5px]"
             >
               Restablecer valores
             </button>
           </div>
           {savedNotice && (
-            <span className="text-[12.5px] text-[#256f4e] font-semibold">✓ {savedNotice}</span>
+            <span className="text-[12.5px] text-primary font-semibold">✓ {savedNotice}</span>
           )}
         </div>
       </section>

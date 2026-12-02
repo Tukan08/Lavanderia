@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PageType } from '../types';
 
 interface PageProps {
@@ -16,13 +16,19 @@ interface KpiRow {
 }
 
 interface KpiArea {
+  id: string;
+  shortTitle: string;
   titulo: string;
+  theme: 'lila' | 'celeste' | 'rosa';
   rows: KpiRow[];
 }
 
 const KPI_AREAS: KpiArea[] = [
   {
-    titulo: 'Cuadro de Indicadores del Área de Producción y Lavado (KPI)',
+    id: 'produccion',
+    shortTitle: 'Lavado y Producción',
+    titulo: 'Área de Producción y Lavado',
+    theme: 'lila',
     rows: [
       {
         no: 1,
@@ -72,7 +78,10 @@ const KPI_AREAS: KpiArea[] = [
     ],
   },
   {
-    titulo: 'Cuadro de Indicadores del Área de Calidad Textil (KPI)',
+    id: 'calidad',
+    shortTitle: 'Calidad Textil',
+    titulo: 'Área de Calidad Textil',
+    theme: 'celeste',
     rows: [
       {
         no: 6,
@@ -113,7 +122,10 @@ const KPI_AREAS: KpiArea[] = [
     ],
   },
   {
-    titulo: 'Cuadro de Indicadores del Área de Mantenimiento de Equipos (KPI)',
+    id: 'mantenimiento',
+    shortTitle: 'Mantenimiento',
+    titulo: 'Área de Mantenimiento de Equipos',
+    theme: 'rosa',
     rows: [
       {
         no: 10,
@@ -154,7 +166,10 @@ const KPI_AREAS: KpiArea[] = [
     ],
   },
   {
-    titulo: 'Cuadro de Indicadores del Área de Inventarios e Insumos (KPI)',
+    id: 'inventarios',
+    shortTitle: 'Inventarios',
+    titulo: 'Área de Inventarios e Insumos',
+    theme: 'celeste',
     rows: [
       {
         no: 14,
@@ -186,7 +201,10 @@ const KPI_AREAS: KpiArea[] = [
     ],
   },
   {
-    titulo: 'Cuadro de Indicadores del Área de Logística y Reparto (KPI)',
+    id: 'logistica',
+    shortTitle: 'Logística',
+    titulo: 'Área de Logística y Reparto',
+    theme: 'rosa',
     rows: [
       {
         no: 17,
@@ -218,7 +236,10 @@ const KPI_AREAS: KpiArea[] = [
     ],
   },
   {
-    titulo: 'Cuadro de Indicadores de Ventas y Servicio al Cliente (KPI)',
+    id: 'ventas',
+    shortTitle: 'Ventas y Clientes',
+    titulo: 'Área de Ventas y Servicio al Cliente',
+    theme: 'lila',
     rows: [
       {
         no: 20,
@@ -277,7 +298,10 @@ const KPI_AREAS: KpiArea[] = [
     ],
   },
   {
-    titulo: 'Cuadro de Indicadores de Recursos Humanos y Seguridad (KPI)',
+    id: 'rh',
+    shortTitle: 'RH y Seguridad',
+    titulo: 'Área de Recursos Humanos y Seguridad',
+    theme: 'celeste',
     rows: [
       {
         no: 26,
@@ -319,93 +343,152 @@ const KPI_AREAS: KpiArea[] = [
   },
 ];
 
+const AREA_THEME: Record<KpiArea['theme'], { box: string; pill: string; num: string }> = {
+  lila: {
+    box: 'bg-primary-fixed/25 border-primary-fixed',
+    pill: 'bg-primary-fixed text-primary',
+    num: 'bg-primary text-white',
+  },
+  celeste: {
+    box: 'bg-secondary-fixed/25 border-secondary-fixed',
+    pill: 'bg-secondary-fixed text-secondary',
+    num: 'bg-secondary text-white',
+  },
+  rosa: {
+    box: 'bg-pink-50/75 border-pink-200',
+    pill: 'bg-pink-100 text-pink-800',
+    num: 'bg-pink-600 text-white',
+  },
+};
+
 export const KpisPage: React.FC<PageProps> = ({ onNavigate }) => {
+  const [selectedArea, setSelectedArea] = useState<string>('todas');
+
+  const visibleAreas =
+    selectedArea === 'todas'
+      ? KPI_AREAS
+      : KPI_AREAS.filter((area) => area.id === selectedArea);
+
   return (
     <main className="max-w-[1160px] mx-auto my-7 px-4">
-      <section className="bg-white rounded-[12px] p-5 sm:p-9 shadow-[0_5px_20px_rgba(0,0,0,0.08)] space-y-8">
-        <div>
-          <h1 className="text-[#256f4e] font-bold text-[26px] sm:text-[34px] mt-0 mb-2">
-            Indicadores Clave de Desempeño (KPI)
-          </h1>
-          <p className="text-[15px] text-[#4b5851] leading-relaxed">
-            Catálogo completo de indicadores operativos, de calidad, logística, ventas y capital humano orientados a la gestión integral de <strong>Lavandería Las Danis</strong>.
-          </p>
-        </div>
-
-        {KPI_AREAS.map((area) => (
-          <div key={area.titulo} className="space-y-3">
-            <h2 className="text-[#256f4e] font-bold text-[20px] sm:text-[23px] m-0">
-              {area.titulo}
-            </h2>
-            <div className="w-full overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[13.5px] bg-white">
-                <thead>
-                  <tr>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[5%]">
-                      No.
-                    </th>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[20%]">
-                      Indicador Clave (KPI)
-                    </th>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[25%]">
-                      Objetivo
-                    </th>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[22%]">
-                      Fórmula
-                    </th>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[9%]">
-                      Frecuencia
-                    </th>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[10%]">
-                      Responsable
-                    </th>
-                    <th className="bg-[#0b1f33] text-white p-3 text-center text-[12px] uppercase border border-[#0b1f33] w-[9%]">
-                      Registro
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {area.rows.map((row) => (
-                    <tr key={row.no} className="hover:bg-[#f8faf9]">
-                      <td className="p-2.5 border border-[#e2e8f0] text-center font-bold">
-                        {row.no}
-                      </td>
-                      <td className="p-2.5 border border-[#e2e8f0] font-semibold text-[#1e293b]">
-                        {row.nombre}
-                      </td>
-                      <td className="p-2.5 border border-[#e2e8f0]">{row.objetivo}</td>
-                      <td className="p-2.5 border border-[#e2e8f0] text-[12.5px] text-[#334155]">
-                        {row.formula}
-                      </td>
-                      <td className="p-2.5 border border-[#e2e8f0] text-center">{row.frecuencia}</td>
-                      <td className="p-2.5 border border-[#e2e8f0] text-center">{row.responsable}</td>
-                      <td className="p-2.5 border border-[#e2e8f0] text-center text-[12.5px]">
-                        {row.registro}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+      <section className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span className="inline-block px-3.5 py-1 rounded-full bg-secondary-fixed text-secondary font-bold text-xs uppercase tracking-wider mb-2">
+              29 Indicadores Operativos
+            </span>
+            <h1 className="text-primary font-extrabold text-[26px] sm:text-[34px] mt-0 mb-1.5">
+              Indicadores Clave de Desempeño (KPI)
+            </h1>
+            <p className="text-[14.5px] text-on-surface-variant leading-relaxed m-0 max-w-2xl">
+              Catálogo completo de métricas de calidad, producción, logística, ventas y seguridad orientadas a la gestión de <strong>Lavandería Las Danis</strong>.
+            </p>
           </div>
-        ))}
-
-        <div className="no-print flex flex-wrap gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('inicio')}
-            className="bg-[#55b98b] hover:bg-[#b8ebd2] text-[#133523] font-bold px-5 py-3 rounded-[6px] border border-[#256f4e] transition-colors"
-          >
-            ← Regresar al menú principal
-          </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="bg-[#e5e7eb] hover:bg-[#d1d5db] text-[#27313a] font-bold px-5 py-3 rounded-[6px] transition-colors"
+            className="no-print bg-secondary-fixed hover:bg-secondary-fixed-dim text-on-secondary-fixed font-bold px-4 py-2 rounded-full text-[13px] self-start md:self-auto transition-colors"
           >
-            Imprimir tabla de KPI
+            Imprimir catálogo KPI
           </button>
         </div>
+
+        {/* Filtros por Área */}
+        <div className="no-print flex flex-wrap gap-2 pb-2 border-b border-primary-fixed/60">
+          <button
+            type="button"
+            onClick={() => setSelectedArea('todas')}
+            className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-bold transition-colors ${
+              selectedArea === 'todas'
+                ? 'bg-primary text-white shadow-sm'
+                : 'bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed/60'
+            }`}
+          >
+            Todas las áreas (29)
+          </button>
+          {KPI_AREAS.map((area) => (
+            <button
+              key={area.id}
+              type="button"
+              onClick={() => setSelectedArea(area.id)}
+              className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-bold transition-colors ${
+                selectedArea === area.id
+                  ? 'bg-primary text-white shadow-sm'
+                  : 'bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed/60'
+              }`}
+            >
+              {area.shortTitle}
+            </button>
+          ))}
+        </div>
+
+        {/* Tarjetas de KPIs por Área */}
+        <div className="space-y-6">
+          {visibleAreas.map((area) => {
+            const theme = AREA_THEME[area.theme];
+            return (
+              <div key={area.id} className={`rounded-3xl border p-4 sm:p-6 space-y-4 ${theme.box}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-extrabold text-[19px] text-on-surface m-0">
+                    {area.titulo}
+                  </h2>
+                  <span className={`px-3 py-1 rounded-full text-[11.5px] font-bold ${theme.pill}`}>
+                    {area.rows.length} KPIs
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {area.rows.map((row) => (
+                    <div
+                      key={row.no}
+                      className="bg-white/90 rounded-2xl p-4 border border-white shadow-2xs flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${theme.num}`}
+                            >
+                              {row.no}
+                            </span>
+                            <h3 className="font-bold text-[15px] text-on-surface m-0">
+                              {row.nombre}
+                            </h3>
+                          </div>
+                          <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${theme.pill}`}>
+                            {row.frecuencia}
+                          </span>
+                        </div>
+                        <p className="text-[13px] text-on-surface-variant m-0 leading-relaxed">
+                          {row.objetivo}
+                        </p>
+                      </div>
+
+                      <div className="space-y-1.5 pt-2 border-t border-surface-container-low text-[12px]">
+                        <div className="bg-surface-container-low/80 rounded-xl px-3 py-1.5 text-on-surface">
+                          <strong className="text-primary">Fórmula:</strong> {row.formula}
+                        </div>
+                        <div className="flex flex-wrap justify-between gap-2 text-on-surface-variant px-1">
+                          <span><strong>Responsable:</strong> {row.responsable}</span>
+                          <span><strong>Registro:</strong> {row.registro}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('inicio')}
+          className="no-print inline-flex items-center gap-1.5 bg-primary-fixed hover:bg-primary-fixed-dim text-primary font-bold px-5 py-2.5 rounded-full transition-colors"
+        >
+          <span className="material-symbols-outlined text-base">arrow_back</span>
+          <span>Regresar al menú principal</span>
+        </button>
       </section>
     </main>
   );

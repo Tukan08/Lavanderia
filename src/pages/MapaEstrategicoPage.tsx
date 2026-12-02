@@ -5,207 +5,145 @@ interface PageProps {
   onNavigate: (page: PageType) => void;
 }
 
+const LAYERS = [
+  {
+    id: 'financiera',
+    titulo: 'Perspectiva Financiera',
+    subtitulo: 'Resultados y rentabilidad sostenible',
+    icon: 'payments',
+    bandCls: 'bg-secondary-fixed/35 border-secondary-fixed',
+    badgeCls: 'bg-secondary-fixed text-secondary',
+    nodeCls: 'bg-white border-secondary-fixed-dim',
+    nodes: [
+      { titulo: 'Optimizar costos de insumos y energía', kpi: 'Consumo y dosificación (KPI 9)' },
+      { titulo: 'Mejorar rentabilidad y margen bruto', kpi: 'Costo traslado y margen' },
+      { titulo: 'Incrementar ventas por kilo y especiales', kpi: 'Volumen y alianzas (KPI 20)' },
+    ],
+  },
+  {
+    id: 'clientes',
+    titulo: 'Perspectiva de Clientes',
+    subtitulo: 'Valor, puntualidad y experiencia boutique',
+    icon: 'favorite',
+    bandCls: 'bg-pink-50/80 border-pink-200',
+    badgeCls: 'bg-pink-100 text-pink-800',
+    nodeCls: 'bg-white border-pink-200',
+    nodes: [
+      { titulo: 'Entregar prendas impecables y suaves', kpi: 'Cero daños y reprocesos (KPI 6-7)' },
+      { titulo: 'Cumplir entregas en 24h y Express', kpi: 'Puntualidad y folio (KPI 17-18)' },
+      { titulo: 'Fidelizar clientes y captar hogares', kpi: 'Satisfacción y retención (KPI 23)' },
+    ],
+  },
+  {
+    id: 'procesos',
+    titulo: 'Procesos Internos',
+    subtitulo: 'Eficiencia operativa y cuidado textil',
+    icon: 'local_laundry_service',
+    bandCls: 'bg-primary-fixed/35 border-primary-fixed',
+    badgeCls: 'bg-primary-fixed text-primary',
+    nodeCls: 'bg-white border-primary-fixed-dim',
+    nodes: [
+      { titulo: 'Estandarizar lavado en tanda única', kpi: 'Plan diario y clasificación (KPI 2)' },
+      { titulo: 'Asegurar desmanchado y planchado a vapor', kpi: 'Control de calidad textil (KPI 6)' },
+      { titulo: 'Mantener equipos e insumos disponibles', kpi: 'Disponibilidad (10) e inventario (14)' },
+    ],
+  },
+  {
+    id: 'aprendizaje',
+    titulo: 'Aprendizaje y Crecimiento',
+    subtitulo: 'Personas, capacitación y cultura 5S',
+    icon: 'school',
+    bandCls: 'bg-surface-container-low border-primary-fixed-dim/60',
+    badgeCls: 'bg-tertiary-fixed text-tertiary',
+    nodeCls: 'bg-white border-tertiary-fixed-dim',
+    nodes: [
+      { titulo: 'Capacitar en fibras y controlar asistencia', kpi: 'Ausentismo y talleres (KPI 26-27)' },
+      { titulo: 'Fortalecer cultura de calidad y 5S', kpi: 'Trabajo estandarizado' },
+      { titulo: 'Promover seguridad y manejo eco-químico', kpi: 'Seguridad e higiene (KPI 29)' },
+    ],
+  },
+];
+
 export const MapaEstrategicoPage: React.FC<PageProps> = ({ onNavigate }) => {
   return (
-    <main className="max-w-[1250px] mx-auto my-7 px-4">
-      <article className="bg-white rounded-[12px] p-5 sm:p-9 shadow-[0_5px_20px_rgba(0,0,0,0.08)]">
-        <h1 className="text-[#256f4e] font-bold text-[26px] sm:text-[36px] mt-0 mb-2">
-          Mapa Estratégico
-        </h1>
-        <p className="text-[15px] text-[#555] mb-5 leading-relaxed">
-          Representación de causa y efecto entre los objetivos estratégicos de{' '}
-          <strong>Lavandería Las Danis</strong> a través de las cuatro perspectivas del Cuadro de Mando Integral.
-        </p>
-
-        <div className="w-full overflow-x-auto border border-[#d7dce2] rounded-[8px] bg-white">
-          <svg
-            className="min-w-[850px] w-full h-auto block"
-            viewBox="0 0 1100 780"
-            role="img"
-            aria-labelledby="map-title map-desc"
-          >
-            <title id="map-title">Mapa estratégico de Lavandería Las Danis basado en los KPI</title>
-            <desc id="map-desc">
-              Cuatro perspectivas conectadas: aprendizaje y crecimiento, procesos internos, clientes y financiera.
-            </desc>
-            <defs>
-              <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-                <path d="M0,0 L7,3 L0,6" fill="#4d5965" />
-              </marker>
-            </defs>
-
-            {/* Bandas horizontales */}
-            <rect x="0" y="0" width="180" height="195" fill="#50b99c" />
-            <rect x="180" y="0" width="920" height="195" fill="#fff" />
-            <rect x="0" y="195" width="180" height="195" fill="#cf4148" />
-            <rect x="180" y="195" width="920" height="195" fill="#fff" />
-            <rect x="0" y="390" width="180" height="195" fill="#e6a02b" />
-            <rect x="180" y="390" width="920" height="195" fill="#fff" />
-            <rect x="0" y="585" width="180" height="195" fill="#42669a" />
-            <rect x="180" y="585" width="920" height="195" fill="#fff" />
-            <path d="M0 195H1100 M0 390H1100 M0 585H1100" stroke="#d9e0e6" strokeWidth="1" />
-
-            {/* Etiquetas de Perspectivas */}
-            <text x="90" y="74" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fill="#fff" textAnchor="middle">
-              FINANCIERA
-            </text>
-            <text x="90" y="98" fontFamily="Arial, sans-serif" fontSize="11" fill="#fff" textAnchor="middle">
-              Resultados y rentabilidad
-            </text>
-            <text x="90" y="145" fontSize="36" textAnchor="middle" fill="white">
-              $
-            </text>
-
-            <text x="90" y="270" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fill="#fff" textAnchor="middle">
-              CLIENTES
-            </text>
-            <text x="90" y="294" fontFamily="Arial, sans-serif" fontSize="11" fill="#fff" textAnchor="middle">
-              Valor y servicio
-            </text>
-            <text x="90" y="342" fontSize="34" textAnchor="middle" fill="white">
-              ★
-            </text>
-
-            <text x="90" y="463" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fill="#fff" textAnchor="middle">
-              PROCESOS
-            </text>
-            <text x="90" y="483" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fill="#fff" textAnchor="middle">
-              INTERNOS
-            </text>
-            <text x="90" y="505" fontFamily="Arial, sans-serif" fontSize="11" fill="#fff" textAnchor="middle">
-              Eficiencia y calidad
-            </text>
-            <text x="90" y="550" fontSize="34" textAnchor="middle" fill="white">
-              ⚙
-            </text>
-
-            <text x="90" y="650" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fill="#fff" textAnchor="middle">
-              APRENDIZAJE Y
-            </text>
-            <text x="90" y="670" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fill="#fff" textAnchor="middle">
-              CRECIMIENTO
-            </text>
-            <text x="90" y="692" fontFamily="Arial, sans-serif" fontSize="11" fill="#fff" textAnchor="middle">
-              Personas y capacidades
-            </text>
-            <text x="90" y="744" fontSize="32" textAnchor="middle" fill="white">
-              ♣
-            </text>
-
-            {/* Flechas causa-efecto */}
-            <g stroke="#4d5965" strokeWidth="2" fill="none" markerEnd="url(#arrowhead)">
-              <path d="M350 657 L350 548" />
-              <path d="M700 657 L700 548" />
-              <path d="M900 657 L900 548" />
-              <path d="M350 462 L350 353" />
-              <path d="M700 462 L700 353" />
-              <path d="M900 462 L900 353" />
-              <path d="M350 462 L595 353" />
-              <path d="M350 267 L350 158" />
-              <path d="M700 267 L700 158" />
-              <path d="M900 267 L900 158" />
-              <path d="M700 267 L895 158" />
-            </g>
-
-            {/* Nodos Financiera */}
-            <g fontFamily="Arial, sans-serif" fill="#fff" textAnchor="middle">
-              <rect x="245" y="72" width="210" height="82" rx="40" fill="#50b99c" />
-              <text x="350" y="102" fontSize="13">Optimizar costos de</text>
-              <text x="350" y="121" fontSize="13">insumos y energía</text>
-              <text x="350" y="140" fontSize="10">Consumo y dosificación (KPI 15)</text>
-
-              <rect x="595" y="72" width="210" height="82" rx="40" fill="#50b99c" />
-              <text x="700" y="102" fontSize="13">Mejorar rentabilidad</text>
-              <text x="700" y="121" fontSize="13">y margen bruto</text>
-              <text x="700" y="140" fontSize="10">Costo traslado y margen</text>
-
-              <rect x="795" y="72" width="210" height="82" rx="40" fill="#50b99c" />
-              <text x="900" y="102" fontSize="13">Incrementar ventas</text>
-              <text x="900" y="121" fontSize="13">por kilo y especiales</text>
-              <text x="900" y="140" fontSize="10">Volumen y alianzas (KPI 20)</text>
-            </g>
-
-            {/* Nodos Clientes */}
-            <g fontFamily="Arial, sans-serif" fill="#fff" textAnchor="middle">
-              <rect x="245" y="267" width="210" height="82" rx="40" fill="#cf4148" />
-              <text x="350" y="296" fontSize="13">Entregar prendas</text>
-              <text x="350" y="315" fontSize="13">impecables y suaves</text>
-              <text x="350" y="335" fontSize="10">Cero daños y reprocesos (KPI 6-7)</text>
-
-              <rect x="595" y="267" width="210" height="82" rx="40" fill="#cf4148" />
-              <text x="700" y="296" fontSize="13">Cumplir entregas</text>
-              <text x="700" y="315" fontSize="13">en 24h y Express</text>
-              <text x="700" y="335" fontSize="10">Puntualidad y folio (KPI 17-18)</text>
-
-              <rect x="795" y="267" width="210" height="82" rx="40" fill="#cf4148" />
-              <text x="900" y="296" fontSize="13">Fidelizar clientes</text>
-              <text x="900" y="315" fontSize="13">y captar hogares</text>
-              <text x="900" y="335" fontSize="10">Satisfacción y retención (KPI 23)</text>
-            </g>
-
-            {/* Nodos Procesos */}
-            <g fontFamily="Arial, sans-serif" fill="#fff" textAnchor="middle">
-              <rect x="245" y="462" width="210" height="82" rx="40" fill="#e6a02b" />
-              <text x="350" y="491" fontSize="13">Estandarizar lavado</text>
-              <text x="350" y="510" fontSize="13">en tanda única</text>
-              <text x="350" y="530" fontSize="10">Plan diario y clasificación (KPI 2)</text>
-
-              <rect x="595" y="462" width="210" height="82" rx="40" fill="#e6a02b" />
-              <text x="700" y="491" fontSize="13">Asegurar desmanchado</text>
-              <text x="700" y="510" fontSize="13">y planchado a vapor</text>
-              <text x="700" y="530" fontSize="10">Control de calidad textil (KPI 6)</text>
-
-              <rect x="795" y="462" width="210" height="82" rx="40" fill="#e6a02b" />
-              <text x="900" y="491" fontSize="13">Mantener equipos</text>
-              <text x="900" y="510" fontSize="13">e insumos disponibles</text>
-              <text x="900" y="530" fontSize="10">Disponibilidad (10) e inventario (14)</text>
-            </g>
-
-            {/* Nodos Aprendizaje */}
-            <g fontFamily="Arial, sans-serif" fill="#fff" textAnchor="middle">
-              <rect x="245" y="657" width="210" height="82" rx="40" fill="#42669a" />
-              <text x="350" y="687" fontSize="13">Capacitar en fibras</text>
-              <text x="350" y="706" fontSize="13">y controlar asistencia</text>
-              <text x="350" y="726" fontSize="10">Ausentismo y talleres (KPI 26)</text>
-
-              <rect x="595" y="657" width="210" height="82" rx="40" fill="#42669a" />
-              <text x="700" y="687" fontSize="13">Fortalecer cultura</text>
-              <text x="700" y="706" fontSize="13">de calidad y 5S</text>
-              <text x="700" y="726" fontSize="10">Trabajo estandarizado</text>
-
-              <rect x="795" y="657" width="210" height="82" rx="40" fill="#42669a" />
-              <text x="900" y="687" fontSize="13">Promover seguridad</text>
-              <text x="900" y="706" fontSize="13">y manejo eco-químico</text>
-              <text x="900" y="726" fontSize="10">Seguridad e higiene (KPI 29)</text>
-            </g>
-          </svg>
+    <main className="max-w-[1160px] mx-auto my-7 px-4">
+      <article className="bg-surface-container-lowest rounded-[2rem] p-5 sm:p-9 shadow-[0_8px_30px_rgba(90,69,203,0.08)] border border-primary-fixed/70 space-y-6">
+        <div>
+          <span className="inline-block px-3.5 py-1 rounded-full bg-primary-fixed text-primary font-bold text-xs uppercase tracking-wider mb-2">
+            Arquitectura Causa – Efecto
+          </span>
+          <h1 className="text-primary font-extrabold text-[26px] sm:text-[34px] mt-0 mb-1.5">
+            Mapa Estratégico
+          </h1>
+          <p className="text-[14.5px] text-on-surface-variant leading-relaxed m-0 max-w-3xl">
+            Flujo estratégico ascendente de <strong>Lavandería Las Danis</strong>: cómo el talento y la capacitación impulsan los procesos internos, la satisfacción del cliente y la rentabilidad.
+          </p>
         </div>
 
-        <div className="mt-5 p-4 bg-[#f6f8f5] border-l-[5px] border-l-[#55b98b] rounded-[5px] leading-relaxed text-[14.5px] text-[#26332b]">
-          <strong>Relación causa-efecto:</strong> la capacitación en cuidado textil, el orden 5S y la cultura de seguridad fortalecen al equipo de Lavandería Las Danis. Esto permite estandarizar el lavado en tanda única, mantener disponibles las lavadoras y secadoras, y controlar los insumos hipoalergénicos. Como resultado, se entregan prendas suaves y puntuales en 24h o Express, aumenta la satisfacción y retención de clientes, y se consolidan las ventas y la rentabilidad del negocio.
+        {/* 4 Niveles Pastel Conectados */}
+        <div className="space-y-3">
+          {LAYERS.map((layer, index) => (
+            <React.Fragment key={layer.id}>
+              <div className={`rounded-3xl border p-4 sm:p-5 ${layer.bandCls}`}>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                  {/* Etiqueta izquierda de perspectiva */}
+                  <div className="lg:col-span-3 flex items-center gap-3">
+                    <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${layer.badgeCls}`}>
+                      <span className="material-symbols-outlined text-2xl">{layer.icon}</span>
+                    </div>
+                    <div>
+                      <h2 className="font-extrabold text-[15px] text-on-surface m-0">
+                        {layer.titulo}
+                      </h2>
+                      <p className="text-[12px] text-on-surface-variant m-0">
+                        {layer.subtitulo}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 3 Objetivos de la perspectiva */}
+                  <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {layer.nodes.map((node) => (
+                      <div
+                        key={node.titulo}
+                        className={`rounded-2xl border p-3.5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-1.5 ${layer.nodeCls}`}
+                      >
+                        <span className="font-bold text-[13.5px] text-on-surface leading-snug">
+                          {node.titulo}
+                        </span>
+                        <span className="text-[11.5px] font-semibold text-primary">
+                          {node.kpi}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Conectores de flujo ascendente entre niveles */}
+              {index < LAYERS.length - 1 && (
+                <div className="flex justify-around items-center py-0.5 text-primary/70">
+                  <span className="material-symbols-outlined text-xl">arrow_upward</span>
+                  <span className="material-symbols-outlined text-xl">arrow_upward</span>
+                  <span className="material-symbols-outlined text-xl">arrow_upward</span>
+                </div>
+              )}
+            </React.Fragment>
+          ))}
         </div>
 
-        <div className="flex flex-wrap gap-4 mt-4 text-[13px] text-[#555]">
-          <span className="flex items-center gap-1.5">
-            <i className="w-3 h-3 rounded-full inline-block bg-[#42669a]" /> Aprendizaje y crecimiento
-          </span>
-          <span className="flex items-center gap-1.5">
-            <i className="w-3 h-3 rounded-full inline-block bg-[#e6a02b]" /> Procesos internos
-          </span>
-          <span className="flex items-center gap-1.5">
-            <i className="w-3 h-3 rounded-full inline-block bg-[#cf4148]" /> Clientes
-          </span>
-          <span className="flex items-center gap-1.5">
-            <i className="w-3 h-3 rounded-full inline-block bg-[#50b99c]" /> Financiera
-          </span>
+        {/* Explicación causa-efecto */}
+        <div className="p-4 sm:p-5 bg-gradient-to-r from-primary-fixed/40 via-pink-50/70 to-secondary-fixed/40 border border-primary-fixed rounded-2xl text-[14px] leading-relaxed text-on-surface">
+          <strong className="text-primary">Relación causa-efecto:</strong> La capacitación en cuidado textil, el orden 5S y la seguridad laboral fortalecen al equipo de Lavandería Las Danis. Esto permite estandarizar el lavado en tanda única, mantener disponibles lavadoras y secadoras, y controlar insumos hipoalergénicos. Como resultado, se entregan prendas suaves y puntuales en 24h o Express, aumenta la fidelidad de los clientes y mejora la rentabilidad del negocio.
         </div>
 
         <button
           type="button"
           onClick={() => onNavigate('inicio')}
-          className="no-print inline-block mt-6 bg-[#55b98b] hover:bg-[#b8ebd2] text-[#133523] font-bold px-5 py-3 rounded-[6px] border border-[#256f4e] transition-colors"
+          className="no-print inline-flex items-center gap-1.5 bg-primary-fixed hover:bg-primary-fixed-dim text-primary font-bold px-5 py-2.5 rounded-full transition-colors"
         >
-          ← Regresar al menú principal
+          <span className="material-symbols-outlined text-base">arrow_back</span>
+          <span>Regresar al menú principal</span>
         </button>
       </article>
     </main>

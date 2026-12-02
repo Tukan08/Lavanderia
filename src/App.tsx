@@ -88,7 +88,12 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f2f0ec] text-[#26332b]">
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface relative overflow-x-hidden">
+      {/* Orbes ambientales suaves en lila, celeste y rosa pastel */}
+      <div className="no-print pointer-events-none fixed -top-28 -left-24 w-96 h-96 bg-primary-fixed/40 rounded-full blur-3xl -z-10" />
+      <div className="no-print pointer-events-none fixed top-1/3 -right-24 w-96 h-96 bg-secondary-fixed/45 rounded-full blur-3xl -z-10" />
+      <div className="no-print pointer-events-none fixed -bottom-24 left-1/3 w-80 h-80 bg-pink-200/35 rounded-full blur-3xl -z-10" />
+
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
       <div className="flex-1">
         {currentPage === 'inicio' && <HomePage onNavigate={handleNavigate} />}
