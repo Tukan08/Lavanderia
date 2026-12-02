@@ -1,4 +1,22 @@
-export type PageType = 'inicio' | 'agendar' | 'rastreo' | 'admin';
+export type PageType =
+  | 'inicio'
+  | 'mision'
+  | 'vision'
+  | 'valores'
+  | 'cmi'
+  | 'cmi-financiera'
+  | 'cmi-clientes'
+  | 'cmi-procesos'
+  | 'cmi-aprendizaje'
+  | 'afinidad'
+  | 'foda'
+  | 'mapa'
+  | 'kpis'
+  | 'nosotros'
+  | 'servicios'
+  | 'agendar'
+  | 'rastreo'
+  | 'admin';
 
 export type OrderStatus =
   | 'AGENDADO'

@@ -2,17 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --brand-dark: #493b7e;
+  --brand-accent: #55b98b;
+  --brand-accent-dark: #256f4e;
+  --brand-accent-light: #b8ebd2;
+  --paper: #f2f0ec;
+  --ink: #26332b;
+  --card-sky: #dcecf0;
+  --card-sky-border: #c8dfe3;
+}
+
 @layer base {
   html, body {
     margin: 0;
     padding: 0;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
   }
-  
+
   body {
     overscroll-behavior: none;
-    background-color: #faf8ff;
-    color: #171b2b;
+    background-color: var(--paper);
+    color: var(--ink);
   }
 }
 
@@ -33,4 +44,13 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #787585;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
 }
